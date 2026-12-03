@@ -55,7 +55,7 @@ An evaluation runs as a background job. The frontend submits the request, then p
 ```mermaid
 flowchart TD
     A[POST /api/v1/evaluate<br/>vendor + client profile + weights] --> B[Job created<br/>returns job_id]
-    B --> C[Scrape financials<br/>yfinance · Wikipedia · news]
+    B --> C[Scrape financials<br/>yfinance ·SEC/EDGAR · news]
     C --> D[OFAC SDN screening<br/>deterministic name matching]
     D --> E{Cert cache hit?<br/>Redis → Postgres}
     E -- no --> F[Certification discovery<br/>SEC EDGAR → FedRAMP → CSA STAR → web]
